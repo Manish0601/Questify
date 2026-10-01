@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Quiz Result</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/result.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+<div class="result-container">
+    <div class="result-card">
+        <h1>QUIZ RESULT</h1>
+        <h2>Your Score</h2>
+
+        <div class="score-circle" th:text="${score} + '/' + ${total}"></div>
+
+        <div class="result-buttons">
+            <a th:href="@{/}" class="result-btn">Try Again</a>
+            <a th:href="@{/student-dashboard}" class="result-btn">Dashboard</a>
+        </div>
+    </div>
+</div>
+
+</main>
+</body>
+</html>

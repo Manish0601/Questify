@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Leaderboard</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/leaderboard.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+<div class="leaderboard-container">
+    <div class="leaderboard-card">
+
+        <div class="leaderboard-header">
+            <h1>LEADERBOARD</h1>
+            <a th:href="@{/student-dashboard}" class="back-btn">← Dashboard</a>
+        </div>
+
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Quiz</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(results)}">
+                    <td colspan="4">No quiz attempts yet.</td>
+                </tr>
+                <tr th:each="r, iter : ${results}">
+                    <td th:text="${iter.count}"></td>
+                    <td th:text="${r.user.username}"></td>
+                    <td th:text="${r.quiz.title}"></td>
+                    <td th:text="${r.score} + '/' + ${r.total}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</main>
+</body>
+</html>

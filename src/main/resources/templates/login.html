@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Questify - Login</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/auth.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="login-container">
+        <div class="card neon-card login-card">
+            <h1 class="logo-title">Questify</h1>
+
+            <h2>Login</h2>
+
+            <form method="POST" th:action="@{/login}">
+                <input type="text" name="username" placeholder="Username" required />
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    />
+
+                    <span class="toggle-password" onclick="togglePassword()"> 👁 </span>
+                </div>
+
+                <button type="submit" class="start-btn">Login</button>
+            </form>
+
+            <p th:if="${error}" style="color: red" th:text="${error}"></p>
+
+            <p class="register-text">
+                Don't have an account?
+                <a th:href="@{/register}" class="card-link">Register</a>
+            </p>
+        </div>
+    </div>
+
+</main>
+<th:block layout:fragment="scripts">
+    <script th:src="@{/static/js/login.js}"></script>
+    <script th:src="@{/static/js/showpassword.js}"></script>
+</th:block>
+</body>
+</html>

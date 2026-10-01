@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Already Attempted</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/already_attempted.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+<div class="attempted-container">
+    <div class="attempted-card">
+        <h1>Quiz Already Attempted</h1>
+
+        <p>
+            You have already submitted
+            <span th:text="${quiz.title}"></span>
+        </p>
+
+        <a th:href="@{/student-dashboard}" class="dashboard-btn">Go to Dashboard</a>
+    </div>
+</div>
+
+</main>
+</body>
+</html>

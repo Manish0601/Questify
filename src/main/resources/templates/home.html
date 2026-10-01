@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Questify - Home</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/home.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <section class="hero">
+        <h1>Questify Online Exam System</h1>
+        <p>Secure AI Powered Online Examination Platform</p>
+    </section>
+
+    <section class="join-section">
+        <div class="card neon-card">
+            <h2>Join Quiz</h2>
+
+            <form method="post" th:action="@{/}">
+                <input
+                    type="text"
+                    name="quiz_code"
+                    placeholder="Enter quiz code"
+                    required
+                />
+
+                <button type="submit" class="join-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Join Quiz
+                </button>
+            </form>
+            <p th:if="${error}" style="color: red; margin-top: 10px" th:text="${error}"></p>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

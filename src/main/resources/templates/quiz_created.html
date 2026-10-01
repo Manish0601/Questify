@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Quiz Created</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/result.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+<div class="result-container">
+    <div class="result-card">
+        <h1>QUIZ CREATED</h1>
+        <h2 th:text="${quiz.title}"></h2>
+
+        <p style="margin-top:10px; opacity:0.85;">
+            <span th:text="${#lists.size(quiz.questions)}"></span> AI-generated questions &middot;
+            <span th:text="${quiz.timeLimit}"></span> min time limit
+        </p>
+
+        <p style="margin-top:15px;">Share this code so others can join:</p>
+        <div class="score-circle" th:text="${quiz.code}"></div>
+
+        <div class="result-buttons">
+            <a th:href="@{/create-quiz}" class="result-btn">Create Another</a>
+            <a th:href="@{/student-dashboard}" class="result-btn">Dashboard</a>
+        </div>
+    </div>
+</div>
+
+</main>
+</body>
+</html>

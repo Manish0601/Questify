@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title layout:fragment="title">Questify - Create Quiz</title>
+    <th:block layout:fragment="extra_css">
+        <link rel="stylesheet" th:href="@{/static/css/create_quiz.css}" />
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+
+<div class="create-quiz-container">
+    <div class="create-quiz-card">
+        <h1>Create Quiz with AI</h1>
+        <p class="subtitle">Give a topic name, or upload a PDF, and Questify will generate the MCQs for you.</p>
+
+        <form method="POST" th:action="@{/create-quiz}" enctype="multipart/form-data">
+
+            <input type="hidden" id="modeInput" name="mode" th:value="${mode != null ? mode : 'topic'}" />
+
+            <div class="field-group">
+                <label for="title">Quiz Title</label>
+                <input type="text" id="title" name="title" th:value="${title}" placeholder="e.g. Java Basics" required />
+            </div>
+
+            <div class="mode-tabs">
+                <div id="tab-topic"
+                     th:class="${mode == 'pdf'} ? 'mode-tab' : 'mode-tab active'"
+                     onclick="selectMode('topic')">📝 From Topic</div>
+                <div id="tab-pdf"
+                     th:class="${mode == 'pdf'} ? 'mode-tab active' : 'mode-tab'"
+                     onclick="selectMode('pdf')">📄 From PDF</div>
+            </div>
+
+            <div id="panel-topic" th:class="${mode == 'pdf'} ? 'mode-panel' : 'mode-panel active'">
+                <div class="field-group">
+                    <label for="topic">Topic Name</label>
+                    <input type="text" id="topic" name="topic" th:value="${topic}"
+                           placeholder="e.g. Photosynthesis, World War 2, Data Structures" />
+                </div>
+            </div>
+
+            <div id="panel-pdf" th:class="${mode == 'pdf'} ? 'mode-panel active' : 'mode-panel'">
+                <div class="field-group">
+                    <label for="pdfFile">Upload PDF</label>
+                    <input type="file" id="pdfFile" name="pdfFile" accept="application/pdf" />
+                    <p class="helper-text">Questions are generated from the extracted text of this PDF.</p>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="field-group">
+                    <label for="questionCount">Number of Questions</label>
+                    <select id="questionCount" name="questionCount">
+                        <option value="5" th:selected="${questionCount == null || questionCount == 5}">5</option>
+                        <option value="10" th:selected="${questionCount == 10}">10</option>
+                        <option value="15" th:selected="${questionCount == 15}">15</option>
+                        <option value="20" th:selected="${questionCount == 20}">20</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="timeLimit">Time Limit (minutes)</label>
+                    <input type="number" id="timeLimit" name="timeLimit" min="1" max="180"
+                           th:value="${timeLimit != null ? timeLimit : 10}" />
+                </div>
+            </div>
+
+            <button type="submit" class="start-btn generate-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Generate Quiz
+            </button>
+        </form>
+
+        <p th:if="${error}" style="color: red; margin-top: 15px" th:text="${error}"></p>
+    </div>
+</div>
+
+</main>
+<th:block layout:fragment="scripts">
+    <script th:src="@{/static/js/create_quiz.js}"></script>
+</th:block>
+</body>
+</html>
